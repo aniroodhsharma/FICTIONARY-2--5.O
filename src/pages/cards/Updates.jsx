@@ -46,6 +46,7 @@ const Updates = () => {
   }, [token]);
 
   return (
+<<<<<<< HEAD
     <div className="updates-page min-h-screen flex flex-col items-center">
       {/* Floating multiversal stars and meteors */}
       <div className="updates-stars">
@@ -123,6 +124,54 @@ const Updates = () => {
         </div>
       </div>
     </div>
+=======
+    <div className="bg-gradient-to-b from-blue-950 via-purple-950 to-black min-h-screen flex flex-col items-center ">
+    <div className="update-container">
+    <div className="updateItems">
+      <h1
+        className="updateHeader sm:text-2xl retro-header"
+        data-text="Gaming Updates"
+      >
+        <span>Updates Feed</span>
+        <br />
+       
+      </h1>
+      <span className="font-arcade sm:text-xl text-white text-center">The updates will appear here when someone uses a power card</span>
+     
+      {leaderboard.length !== 0 ? (
+        leaderboard.map((elem, index) => (
+          <UpdatePoint
+            key={elem.id || index}
+            text={elem.update_text}
+            player={elem.player}
+            points={elem.points}
+            isIncrease={elem.isIncrease}
+          />
+        ))
+      ) : (
+        <div className="loader">
+          <ColorRing
+                      visible={true}
+                      height="135"
+                      width="135"
+                      ariaLabel="loading"
+                      wrapperClass="spinner"
+                      colors={[
+                        "#ff00e4", 
+                        "#00ffcc", 
+                        "#fffb00", 
+                        "#ff6f00",
+                        "#0000ff", 
+                      ]}
+                    />
+        </div>
+      )}
+    </div>
+  </div>
+  </div>
+
+    
+>>>>>>> 181aad9b04506e9f86d39c14c1443a11e3346934
   );
 };
 
